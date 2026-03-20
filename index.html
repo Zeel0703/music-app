@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Music App</title>
+    <!-- Material Design Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="mobile-layout">
+
+        <!-- API Setup Screen -->
+        <div id="apiKeySection" class="api-overlay">
+            <div class="api-card">
+                <span class="material-icons logo-icon">library_music</span>
+                <h2>The Sonic Curator</h2>
+                <p>Welcome! Enter your YouTube Data API v3 key to enable music searching and streaming.</p>
+                <input type="password" id="apiKeyInput" placeholder="Enter API Key">
+                <button id="saveApiKeyBtn">Start Listening</button>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- VIEW: HOME              -->
+        <!-- ======================= -->
+        <div id="view-home" class="view active">
+            <header class="app-header">
+                <div class="header-left">
+                    <img src="https://picsum.photos/seed/avatar1/100/100" class="avatar" alt="Avatar">
+                    <h1>The Sonic Curator</h1>
+                </div>
+                <div class="header-right">
+                    <span class="material-icons" onclick="switchView('search')">search</span>
+                    <span class="material-icons">settings</span>
+                </div>
+            </header>
+
+            <div class="view-content">
+                <h2 class="greeting">Good Evening<span>Curating your late-night atmosphere.</span></h2>
+
+                <section class="horizontal-scroll-section">
+                    <div class="section-title">
+                        <h3>Recently Played</h3>
+                        <a href="#" class="view-all">View All &rarr;</a>
+                    </div>
+                    <!-- Will be dynamically filled with real API data -->
+                    <div class="horizontal-list recently-played-list">
+                        <div class="recent-card" id="recentCard1"
+                            onclick="openPlaylist('Midnight Pulse', 'Synthwave track audio', 'https://picsum.photos/seed/synth/400/400', 'Synthwave Collective')">
+                            <div class="recent-img gradient-blue"><span class="material-icons">texture</span></div>
+                            <h4>Midnight Pulse</h4>
+                            <p>Synthwave Collective</p>
+                        </div>
+                        <div class="recent-card" id="recentCard2"
+                            onclick="openPlaylist('Acoustic Dreams', 'Acoustic relaxing guitar audio', 'https://picsum.photos/seed/acoustics/400/400', 'Luna Gray')">
+                            <div class="recent-img gradient-pink"><span class="material-icons">waves</span></div>
+                            <h4>Acoustic Dreams</h4>
+                            <p>Luna Gray</p>
+                        </div>
+                        <div class="recent-card" id="recentCard3"
+                            onclick="openPlaylist('Jazz Nights', 'Jazz mix audio', 'https://picsum.photos/seed/jazzcover/400/400', 'Jazz Master')">
+                            <div class="recent-img gradient-blue"><span class="material-icons">album</span></div>
+                            <h4>Jazz Nights</h4>
+                            <p>Premium Mix</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="top-mixes-section">
+                    <h3>Your Top Mixes</h3>
+
+                    <div class="large-card mix-card-1" id="mixCard1"
+                        onclick="openPlaylist('Deep Focus Sessions', 'Ambient minimal house music audio', 'https://picsum.photos/seed/bgcard/800/400', 'A curated selection of ambient and minimal house for peak productivity.')">
+                        <span class="badge">EXCLUSIVE MIX</span>
+                        <h2>Deep Focus<br>Sessions</h2>
+                        <p>A curated selection of ambient and minimal house for peak productivity.</p>
+                        <button class="btn-play-rounded play-button-real"><span class="material-icons">play_arrow</span>
+                            Play Now</button>
+                    </div>
+
+                    <div class="mix-grid">
+                        <div class="medium-card mix-card-2" id="mixCard2"
+                            onclick="openPlaylist('Daily Drive', 'Pop Rock Hits audio', 'https://picsum.photos/seed/drive/400/400', 'Pop, Rock, and News highlights updated hourly.')">
+                            <span class="material-icons card-icon">bolt</span>
+                            <span class="material-icons more-icon">more_vert</span>
+                            <div class="card-bottom">
+                                <h3>Daily Drive</h3>
+                                <p>Pop, Rock, and News highlights updated hourly.</p>
+                            </div>
+                        </div>
+
+                        <div class="medium-card mix-card-3" id="mixCard3"
+                            onclick="openPlaylist('Your Favorites', 'Top global hits 2024 audio', 'https://picsum.photos/seed/fav/400/400', 'The 200 tracks you couldn\'t live without.')">
+                            <span class="material-icons card-icon card-icon-purple">favorite</span>
+                            <span class="material-icons more-icon">more_vert</span>
+                            <div class="card-bottom">
+                                <h3>Your Favorites</h3>
+                                <p>The 200 tracks you couldn't live without.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="recommendations-section">
+                    <h3>Recommended for You</h3>
+                    <div class="list-vertical" id="recommendedList">
+                        <p class="loading-text" style="color:#aaa;">Loading recommendations...</p>
+                    </div>
+                </section>
+
+                <div class="bottom-padding"></div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- VIEW: SEARCH            -->
+        <!-- ======================= -->
+        <div id="view-search" class="view">
+            <header class="app-header">
+                <div class="header-left">
+                    <img src="https://picsum.photos/seed/avatar1/100/100" class="avatar" alt="Avatar">
+                    <h1>The Sonic Curator</h1>
+                </div>
+                <div class="header-right">
+                    <span class="material-icons">settings</span>
+                </div>
+            </header>
+
+            <div class="view-content">
+                <h2 class="view-title">Search</h2>
+                <div class="search-input-wrapper" style="padding-right: 6px;">
+                    <span class="material-icons">search</span>
+                    <input type="text" id="searchInput" placeholder="Artists, songs, or podcasts">
+                    <button class="pill-btn" style="background: var(--primary); padding: 8px 16px; margin-bottom: 0;"
+                        onclick="executeSearch(document.getElementById('searchInput').value)">GO</button>
+                </div>
+
+                <section class="search-results-section" id="searchResultsSection" style="display:none;">
+                    <h3>Results</h3>
+                    <div class="list-vertical" id="searchResultsList"></div>
+                </section>
+
+                <section class="browse-section" id="browseSection">
+                    <h3>Browse All</h3>
+                    <div class="browse-grid">
+                        <div class="browse-card bg-purple" onclick="executeSearch('Pop Top Hits audio')">
+                            <h3>Pop</h3><img src="https://picsum.photos/seed/pop/150/150" class="tilted-img" alt="Pop">
+                        </div>
+                        <div class="browse-card bg-red" onclick="executeSearch('Rock Top Hits audio')">
+                            <h3>Rock</h3><img src="https://picsum.photos/seed/rock/150/150" class="tilted-img"
+                                alt="Rock">
+                        </div>
+                        <div class="browse-card bg-orange" onclick="executeSearch('Hip-Hop Top Hits audio')">
+                            <h3>Hip-Hop</h3><img src="https://picsum.photos/seed/hiphop/150/150" class="tilted-img"
+                                alt="Hip-Hop">
+                        </div>
+                        <div class="browse-card bg-teal" onclick="executeSearch('Podcasts Top')">
+                            <h3>Podcasts</h3><img src="https://picsum.photos/seed/podcast/150/150" class="tilted-img"
+                                alt="Podcasts">
+                        </div>
+                        <div class="browse-card bg-blue" onclick="executeSearch('New Releases Music audio')">
+                            <h3>New Releases</h3><img src="https://picsum.photos/seed/releases/150/150"
+                                class="tilted-img" alt="New">
+                        </div>
+                        <div class="browse-card bg-darkgray" onclick="executeSearch('Electronic Music Hits audio')">
+                            <h3>Electronic</h3><img src="https://picsum.photos/seed/electro/150/150" class="tilted-img"
+                                alt="Electronic">
+                        </div>
+                    </div>
+
+                    <h3 class="mt-24 mb-16">Recent Searches</h3>
+                    <div class="recent-searches-list">
+                        <div class="recent-search-pill" onclick="executeSearch('Radiohead audio')"><img
+                                src="https://picsum.photos/seed/radiohead/50/50" width="24" height="24"> Radiohead <span
+                                class="material-icons">close</span></div>
+                        <div class="recent-search-pill" onclick="executeSearch('Kaytranada audio')"><img
+                                src="https://picsum.photos/seed/kaytranada/50/50" width="24" height="24"> Kaytranada
+                            <span class="material-icons">close</span></div>
+                        <div class="recent-search-pill" onclick="executeSearch('Miles Davis audio')"><img
+                                src="https://picsum.photos/seed/milesdavis/50/50" width="24" height="24"> Miles Davis
+                            <span class="material-icons">close</span></div>
+                    </div>
+                </section>
+
+                <div class="bottom-padding"></div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- VIEW: LIBRARY           -->
+        <!-- ======================= -->
+        <div id="view-library" class="view">
+            <header class="app-header">
+                <div class="header-left">
+                    <img src="https://picsum.photos/seed/avatar1/100/100" class="avatar" alt="Avatar">
+                    <h1>The Sonic Curator</h1>
+                </div>
+                <div class="header-right">
+                    <span class="material-icons">settings</span>
+                </div>
+            </header>
+
+            <div class="view-content">
+                <div class="library-header">
+                    <p class="subtitle">YOUR PERSONAL ARCHIVE</p>
+                    <div class="library-title-row">
+                        <h2 class="view-title">Library</h2>
+                        <div class="actions">
+                            <button class="icon-circle"><span class="material-icons">add</span></button>
+                            <button class="icon-circle"><span class="material-icons">filter_list</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="library-tabs">
+                    <span class="active">Playlists</span>
+                    <span>Artists</span>
+                    <span>Albums</span>
+                    <span>Podcasts</span>
+                </div>
+
+                <div class="liked-songs-card"
+                    onclick="openPlaylist('Liked Songs', 'Top global hits track audio', 'https://picsum.photos/seed/liked/400/400', '1,248 tracks curated by you in a beautiful collection.')">
+                    <div class="card-icon-container">
+                        <span class="material-icons">favorite</span>
+                        <span class="badge">PRIORITY ACCESS</span>
+                    </div>
+                    <div class="card-bottom">
+                        <h2 style="font-size:24px; margin-bottom:4px; font-weight:800;">Liked Songs</h2>
+                        <p style="font-size:12px; opacity:0.8;">1,248 tracks curated by you</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"
+                        onclick="openPlaylist('Midnight City Mix', 'Midnight city synth mix audio', 'https://picsum.photos/seed/midnight/100/100', 'Added yesterday.')">
+                        <div class="discovery-header">
+                            <span>Newest Discovery</span>
+                            <span class="material-icons stars">auto_awesome</span>
+                        </div>
+                        <div class="discovery-item">
+                            <img src="https://picsum.photos/seed/midnight/100/100" alt="Mix">
+                            <div>
+                                <h4>Midnight City Mix</h4>
+                                <p>Added yesterday</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card center-stat">
+                        <h2>84</h2>
+                        <p>CUSTOM PLAYLISTS</p>
+                    </div>
+                </div>
+
+                <h3 class="mt-24 mb-16"
+                    style="display:flex; justify-content:space-between; align-items:center; font-size:16px;">Your
+                    Collections <span style="color:var(--primary); font-size:12px; font-weight:bold;">View all</span>
+                </h3>
+                <div class="list-vertical">
+                    <div class="list-item"
+                        onclick="openPlaylist('Techno Deep: Berlin', 'Berlin techno club mix audio', 'https://picsum.photos/seed/berlin/100/100', '142 tracks • Updated 2d ago')">
+                        <img src="https://picsum.photos/seed/berlin/100/100" alt="Img">
+                        <div class="item-info">
+                            <h4>Techno Deep: Berlin</h4>
+                            <p>142 tracks • Updated 2d ago</p>
+                        </div>
+                        <span class="material-icons more-vert" style="color:#555">more_vert</span>
+                    </div>
+                    <div class="list-item"
+                        onclick="openPlaylist('Late Night Jazz', 'Late night relaxing jazz audio', 'https://picsum.photos/seed/jazzNight/100/100', '56 tracks • Updated 1w ago')">
+                        <img src="https://picsum.photos/seed/jazzNight/100/100" alt="Img">
+                        <div class="item-info">
+                            <h4>Late Night Jazz</h4>
+                            <p>56 tracks • Updated 1w ago</p>
+                        </div>
+                        <span class="material-icons more-vert" style="color:#555">more_vert</span>
+                    </div>
+                </div>
+
+                <div class="bottom-padding"></div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- VIEW: PLAYLIST          -->
+        <!-- ======================= -->
+        <div id="view-playlist" class="view">
+            <header class="app-header"
+                style="background: transparent; border-bottom: none; position: absolute; top:0; left:0; right:0; z-index: 10;">
+                <div class="header-left">
+                    <button class="icon-circle" style="background: rgba(0,0,0,0.5); width:36px; height:36px;"
+                        onclick="switchView('library')"><span class="material-icons"
+                            style="font-size:20px;">arrow_back</span></button>
+                </div>
+            </header>
+
+            <div class="view-content" style="padding-top: 0; padding-left:0; padding-right:0;">
+                <div class="playlist-header" style="position:relative; padding-top:40px;">
+                    <div
+                        style="width:100%; height:280px; position:absolute; top:0; left:0; filter:blur(40px); opacity:0.25; z-index:-1; background: var(--primary);">
+                    </div>
+                    <div
+                        style="display:flex; flex-direction:column; align-items:center; margin-top: 24px; padding:0 24px;">
+                        <img id="playlistCover" src="https://picsum.photos/seed/playlist/400/400" alt="Cover"
+                            style="width:180px; height:180px; border-radius:12px; box-shadow: 0 16px 32px rgba(0,0,0,0.6); margin-bottom: 24px; object-fit: cover;">
+                        <h2 id="playlistTitle"
+                            style="font-size:24px; font-weight:800; margin-bottom: 8px; text-align:center;">Playlist
+                            Title</h2>
+                        <p id="playlistDesc"
+                            style="font-size:12px; color:var(--text-secondary); text-align:center; max-width:80%; line-height:1.4; margin-bottom: 24px;">
+                            Playlist description goes here.</p>
+
+                        <div class="playlist-actions"
+                            style="display:flex; width:100%; align-items:center; margin-bottom: 24px;">
+                            <button class="icon-btn-transparent"><span
+                                    class="material-icons">favorite_border</span></button>
+                            <button class="icon-btn-transparent" style="margin-left:16px;"><span
+                                    class="material-icons">download</span></button>
+                            <button class="icon-btn-transparent" style="margin-left:16px;"><span
+                                    class="material-icons">more_vert</span></button>
+                            <div style="flex:1;"></div>
+                            <button class="huge-play-btn" style="width:56px; height:56px;"
+                                onclick="playFirstPlaylistTrack()"><span class="material-icons"
+                                    style="font-size:28px;">play_arrow</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="list-vertical" id="playlistTracks" style="padding: 0 16px; margin-top: 0;">
+                    <p class="loading-text" style="color:#aaa; text-align:center;">Loading tracks...</p>
+                </div>
+
+                <div class="bottom-padding"></div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- BOTTOM APPARATUS        -->
+        <!-- ======================= -->
+        <div class="bottom-apparatus">
+            <!-- Mini Player -->
+            <div class="mini-player" id="miniPlayer" onclick="openFullPlayer(event)">
+                <img id="miniThumbnail" src="https://picsum.photos/seed/minimusic/100/100" alt="Track">
+                <div class="mini-info">
+                    <h4 id="miniTitle">No Track Playing</h4>
+                    <p id="miniArtist" style="color:var(--text-secondary);">Start a song to see details.</p>
+                </div>
+                <button class="mini-play-btn" id="miniPlayBtn" onclick="togglePlay(event)">
+                    <span class="material-icons">play_arrow</span>
+                </button>
+            </div>
+
+            <!-- Bottom Navigation Bar -->
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active" onclick="switchView('home')">
+                    <span class="nav-pill"><span class="material-icons">home</span></span>
+                    <span class="nav-text">HOME</span>
+                </a>
+                <a href="#" class="nav-item" onclick="switchView('search')">
+                    <span class="nav-pill"><span class="material-icons">search</span></span>
+                    <span class="nav-text">SEARCH</span>
+                </a>
+                <a href="#" class="nav-item" onclick="switchView('library')">
+                    <span class="nav-pill"><span class="material-icons">library_music</span></span>
+                    <span class="nav-text">LIBRARY</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- ======================= -->
+        <!-- FULL PLAYER MODAL       -->
+        <!-- ======================= -->
+        <div id="full-player" class="full-player">
+            <header class="full-player-header">
+                <button class="icon-btn-transparent" onclick="closeFullPlayer()"><span
+                        class="material-icons">keyboard_arrow_down</span></button>
+                <div class="header-titles">
+                    <p>PLAYING FROM APP</p>
+                    <h3 id="fullPlaylistTitle">The Sonic Curator</h3>
+                </div>
+                <button class="icon-btn-transparent"><span class="material-icons">more_vert</span></button>
+            </header>
+
+            <div class="art-container">
+                <img id="fullThumbnail" src="https://picsum.photos/seed/fullmusic/600/600" alt="Album Art">
+                <!-- Visualizer Overlay simulating the neon waveform -->
+                <div class="visualizer-overlay" id="visualizer"></div>
+            </div>
+
+            <div class="track-info-row">
+                <div class="titles">
+                    <h2 id="fullTitle"
+                        style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width: 280px;">No Title</h2>
+                    <p id="fullArtist"
+                        style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width: 280px;">Unknown</p>
+                </div>
+                <button class="icon-btn-transparent heart-btn"><span class="material-icons">favorite</span></button>
+            </div>
+
+            <div class="scrub-container">
+                <input type="range" class="slider" id="progressBar" value="0" min="0" max="100">
+                <div class="time-row">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">-0:00</span>
+                </div>
+            </div>
+
+            <div class="controls-row">
+                <button class="icon-btn-transparent"><span class="material-icons">shuffle</span></button>
+                <button class="icon-btn-transparent" id="prevBtn"><span
+                        class="material-icons">skip_previous</span></button>
+                <button class="huge-play-btn" id="fullPlayBtn" onclick="togglePlay()"><span
+                        class="material-icons">play_arrow</span></button>
+                <button class="icon-btn-transparent" id="nextBtn"><span class="material-icons">skip_next</span></button>
+                <button class="icon-btn-transparent"><span class="material-icons">repeat</span></button>
+            </div>
+
+            <div class="bottom-actions-row">
+                <button class="pill-btn"><span class="material-icons">lyrics</span> LYRICS</button>
+                <button class="pill-btn"><span class="material-icons">queue_music</span> QUEUE</button>
+            </div>
+
+            <div class="device-status">
+                <button class="device-btn"><span class="material-icons" style="font-size:14px;">speaker</span> STUDIO
+                    MONITORS • ACTIVE</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- YouTube Player container -->
+    <div id="ytplayer-container"
+        style="position: absolute; left: -9999px; top: -9999px; width: 200px; height: 200px; opacity: 0.01; z-index: -9999;">
+        <div id="ytplayer"></div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
