@@ -4,7 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Music App</title>
+    <meta name="theme-color" content="#a855f7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="The Sonic Curator - Your personal music curator. Stream, discover, and organize your favorite music.">
+    <title>The Sonic Curator</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <!-- Material Design Icons -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -30,24 +37,23 @@
         <div id="view-home" class="view active">
             <header class="app-header">
                 <div class="header-left">
-                    <img src="https://picsum.photos/seed/avatar1/100/100" class="avatar" alt="Avatar">
+                    <img src="icons/icon-192.png" class="avatar" alt="Avatar">
                     <h1>The Sonic Curator</h1>
                 </div>
                 <div class="header-right">
                     <span class="material-icons" onclick="switchView('search')">search</span>
-                    <span class="material-icons">settings</span>
+                    <span class="material-icons" onclick="switchView('settings')">settings</span>
                 </div>
             </header>
 
             <div class="view-content">
-                <h2 class="greeting">Good Evening<span>Curating your late-night atmosphere.</span></h2>
+                <h2 class="greeting" id="greetingText">Good Evening<span>Curating your late-night atmosphere.</span></h2>
 
                 <section class="horizontal-scroll-section">
                     <div class="section-title">
                         <h3>Recently Played</h3>
                         <a href="#" class="view-all">View All &rarr;</a>
                     </div>
-                    <!-- Will be dynamically filled with real API data -->
                     <div class="horizontal-list recently-played-list">
                         <div class="recent-card" id="recentCard1"
                             onclick="openPlaylist('Midnight Pulse', 'Synthwave track audio', 'https://picsum.photos/seed/synth/400/400', 'Synthwave Collective')">
@@ -72,16 +78,14 @@
 
                 <section class="top-mixes-section">
                     <h3>Your Top Mixes</h3>
-
                     <div class="large-card mix-card-1" id="mixCard1"
                         onclick="openPlaylist('Deep Focus Sessions', 'Ambient minimal house music audio', 'https://picsum.photos/seed/bgcard/800/400', 'A curated selection of ambient and minimal house for peak productivity.')">
                         <span class="badge">EXCLUSIVE MIX</span>
                         <h2>Deep Focus<br>Sessions</h2>
                         <p>A curated selection of ambient and minimal house for peak productivity.</p>
-                        <button class="btn-play-rounded play-button-real"><span class="material-icons">play_arrow</span>
-                            Play Now</button>
+                        <button class="btn-play-rounded play-button-real"><span
+                                class="material-icons">play_arrow</span> Play Now</button>
                     </div>
-
                     <div class="mix-grid">
                         <div class="medium-card mix-card-2" id="mixCard2"
                             onclick="openPlaylist('Daily Drive', 'Pop Rock Hits audio', 'https://picsum.photos/seed/drive/400/400', 'Pop, Rock, and News highlights updated hourly.')">
@@ -92,7 +96,6 @@
                                 <p>Pop, Rock, and News highlights updated hourly.</p>
                             </div>
                         </div>
-
                         <div class="medium-card mix-card-3" id="mixCard3"
                             onclick="openPlaylist('Your Favorites', 'Top global hits 2024 audio', 'https://picsum.photos/seed/fav/400/400', 'The 200 tracks you couldn\'t live without.')">
                             <span class="material-icons card-icon card-icon-purple">favorite</span>
@@ -122,11 +125,11 @@
         <div id="view-search" class="view">
             <header class="app-header">
                 <div class="header-left">
-                    <img src="https://picsum.photos/seed/avatar1/100/100" class="avatar" alt="Avatar">
+                    <img src="icons/icon-192.png" class="avatar" alt="Avatar">
                     <h1>The Sonic Curator</h1>
                 </div>
                 <div class="header-right">
-                    <span class="material-icons">settings</span>
+                    <span class="material-icons" onclick="switchView('settings')">settings</span>
                 </div>
             </header>
 
@@ -134,7 +137,7 @@
                 <h2 class="view-title">Search</h2>
                 <div class="search-input-wrapper" style="padding-right: 6px;">
                     <span class="material-icons">search</span>
-                    <input type="text" id="searchInput" placeholder="Artists, songs, or podcasts">
+                    <input type="text" id="searchInput" placeholder="Artists, songs, or podcasts" autocomplete="off">
                     <button class="pill-btn" style="background: var(--primary); padding: 8px 16px; margin-bottom: 0;"
                         onclick="executeSearch(document.getElementById('searchInput').value)">GO</button>
                 </div>
@@ -173,7 +176,7 @@
                     </div>
 
                     <h3 class="mt-24 mb-16">Recent Searches</h3>
-                    <div class="recent-searches-list">
+                    <div class="recent-searches-list" id="recentSearchesList">
                         <div class="recent-search-pill" onclick="executeSearch('Radiohead audio')"><img
                                 src="https://picsum.photos/seed/radiohead/50/50" width="24" height="24"> Radiohead <span
                                 class="material-icons">close</span></div>
@@ -196,11 +199,11 @@
         <div id="view-library" class="view">
             <header class="app-header">
                 <div class="header-left">
-                    <img src="https://picsum.photos/seed/avatar1/100/100" class="avatar" alt="Avatar">
+                    <img src="icons/icon-192.png" class="avatar" alt="Avatar">
                     <h1>The Sonic Curator</h1>
                 </div>
                 <div class="header-right">
-                    <span class="material-icons">settings</span>
+                    <span class="material-icons" onclick="switchView('settings')">settings</span>
                 </div>
             </header>
 
@@ -217,21 +220,20 @@
                 </div>
 
                 <div class="library-tabs">
-                    <span class="active">Playlists</span>
-                    <span>Artists</span>
-                    <span>Albums</span>
-                    <span>Podcasts</span>
+                    <span class="active" onclick="filterLibrary('playlists')">Playlists</span>
+                    <span onclick="filterLibrary('artists')">Artists</span>
+                    <span onclick="filterLibrary('albums')">Albums</span>
+                    <span onclick="filterLibrary('liked')">Liked</span>
                 </div>
 
-                <div class="liked-songs-card"
-                    onclick="openPlaylist('Liked Songs', 'Top global hits track audio', 'https://picsum.photos/seed/liked/400/400', '1,248 tracks curated by you in a beautiful collection.')">
+                <div class="liked-songs-card" onclick="openLikedSongs()">
                     <div class="card-icon-container">
                         <span class="material-icons">favorite</span>
                         <span class="badge">PRIORITY ACCESS</span>
                     </div>
                     <div class="card-bottom">
                         <h2 style="font-size:24px; margin-bottom:4px; font-weight:800;">Liked Songs</h2>
-                        <p style="font-size:12px; opacity:0.8;">1,248 tracks curated by you</p>
+                        <p id="likedCount" style="font-size:12px; opacity:0.8;">0 tracks curated by you</p>
                     </div>
                 </div>
 
@@ -251,8 +253,8 @@
                         </div>
                     </div>
                     <div class="stat-card center-stat">
-                        <h2>84</h2>
-                        <p>CUSTOM PLAYLISTS</p>
+                        <h2 id="playlistCountStat">0</h2>
+                        <p>LIKED SONGS</p>
                     </div>
                 </div>
 
@@ -286,6 +288,71 @@
         </div>
 
         <!-- ======================= -->
+        <!-- VIEW: MOODS             -->
+        <!-- ======================= -->
+        <div id="view-moods" class="view">
+            <header class="app-header">
+                <div class="header-left">
+                    <img src="icons/icon-192.png" class="avatar" alt="Avatar">
+                    <h1>The Sonic Curator</h1>
+                </div>
+                <div class="header-right">
+                    <span class="material-icons" onclick="switchView('settings')">settings</span>
+                </div>
+            </header>
+
+            <div class="view-content">
+                <h2 class="view-title">Moods</h2>
+                <p class="subtitle" style="margin-bottom:24px;">FIND YOUR VIBE</p>
+
+                <div class="moods-grid">
+                    <div class="mood-card mood-chill" onclick="openMood('Chill', 'Lo-fi chill beats relax audio')">
+                        <span class="material-icons">spa</span>
+                        <h3>Chill</h3>
+                        <p>Unwind & relax</p>
+                    </div>
+                    <div class="mood-card mood-energy" onclick="openMood('Energy', 'High energy workout music audio')">
+                        <span class="material-icons">bolt</span>
+                        <h3>Energy</h3>
+                        <p>Power up</p>
+                    </div>
+                    <div class="mood-card mood-focus" onclick="openMood('Focus', 'Deep focus concentration music audio')">
+                        <span class="material-icons">psychology</span>
+                        <h3>Focus</h3>
+                        <p>Deep work</p>
+                    </div>
+                    <div class="mood-card mood-sleep" onclick="openMood('Sleep', 'Sleep ambient sounds relax audio')">
+                        <span class="material-icons">dark_mode</span>
+                        <h3>Sleep</h3>
+                        <p>Drift away</p>
+                    </div>
+                    <div class="mood-card mood-party" onclick="openMood('Party', 'Party dance hits 2024 audio')">
+                        <span class="material-icons">celebration</span>
+                        <h3>Party</h3>
+                        <p>Turn it up</p>
+                    </div>
+                    <div class="mood-card mood-romance" onclick="openMood('Romance', 'Romantic love songs audio')">
+                        <span class="material-icons">favorite</span>
+                        <h3>Romance</h3>
+                        <p>Feel the love</p>
+                    </div>
+                    <div class="mood-card mood-sad" onclick="openMood('Sad', 'Sad emotional songs audio')">
+                        <span class="material-icons">water_drop</span>
+                        <h3>Sad</h3>
+                        <p>In the feels</p>
+                    </div>
+                    <div class="mood-card mood-road" onclick="openMood('Road Trip', 'Road trip driving songs audio')">
+                        <span class="material-icons">directions_car</span>
+                        <h3>Road Trip</h3>
+                        <p>Hit the road</p>
+                    </div>
+                </div>
+
+                <div class="bottom-padding"></div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
         <!-- VIEW: PLAYLIST          -->
         <!-- ======================= -->
         <div id="view-playlist" class="view">
@@ -293,7 +360,7 @@
                 style="background: transparent; border-bottom: none; position: absolute; top:0; left:0; right:0; z-index: 10;">
                 <div class="header-left">
                     <button class="icon-circle" style="background: rgba(0,0,0,0.5); width:36px; height:36px;"
-                        onclick="switchView('library')"><span class="material-icons"
+                        onclick="goBackFromPlaylist()"><span class="material-icons"
                             style="font-size:20px;">arrow_back</span></button>
                 </div>
             </header>
@@ -307,6 +374,7 @@
                         style="display:flex; flex-direction:column; align-items:center; margin-top: 24px; padding:0 24px;">
                         <img id="playlistCover" src="https://picsum.photos/seed/playlist/400/400" alt="Cover"
                             style="width:180px; height:180px; border-radius:12px; box-shadow: 0 16px 32px rgba(0,0,0,0.6); margin-bottom: 24px; object-fit: cover;">
+                        <p class="subtitle" id="playlistSubtitle">CURATED MASTERPIECE</p>
                         <h2 id="playlistTitle"
                             style="font-size:24px; font-weight:800; margin-bottom: 8px; text-align:center;">Playlist
                             Title</h2>
@@ -315,19 +383,24 @@
                             Playlist description goes here.</p>
 
                         <div class="playlist-actions"
-                            style="display:flex; width:100%; align-items:center; margin-bottom: 24px;">
+                            style="display:flex; width:100%; align-items:center; margin-bottom: 24px; gap:8px;">
+                            <button class="shuffle-btn" onclick="shuffleAndPlay()"><span
+                                    class="material-icons">shuffle</span> Shuffle</button>
                             <button class="icon-btn-transparent"><span
                                     class="material-icons">favorite_border</span></button>
-                            <button class="icon-btn-transparent" style="margin-left:16px;"><span
-                                    class="material-icons">download</span></button>
-                            <button class="icon-btn-transparent" style="margin-left:16px;"><span
-                                    class="material-icons">more_vert</span></button>
+                            <button class="icon-btn-transparent"><span class="material-icons">share</span></button>
                             <div style="flex:1;"></div>
                             <button class="huge-play-btn" style="width:56px; height:56px;"
                                 onclick="playFirstPlaylistTrack()"><span class="material-icons"
                                     style="font-size:28px;">play_arrow</span></button>
                         </div>
                     </div>
+                </div>
+
+                <div class="playlist-track-header">
+                    <span>#</span>
+                    <span>TITLE</span>
+                    <span>DURATION</span>
                 </div>
 
                 <div class="list-vertical" id="playlistTracks" style="padding: 0 16px; margin-top: 0;">
@@ -339,12 +412,149 @@
         </div>
 
         <!-- ======================= -->
+        <!-- VIEW: SETTINGS          -->
+        <!-- ======================= -->
+        <div id="view-settings" class="view">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="icon-circle" onclick="goBackFromSettings()"><span
+                            class="material-icons">arrow_back</span></button>
+                    <h1>Settings</h1>
+                </div>
+            </header>
+
+            <div class="view-content">
+                <!-- Profile -->
+                <div class="settings-profile">
+                    <div class="settings-profile-info">
+                        <p class="subtitle">CURRENT PLAN</p>
+                        <h2>Sonic Enthusiast</h2>
+                        <p class="settings-since">Free Tier • Since 2024</p>
+                    </div>
+                </div>
+
+                <div class="settings-stats-card">
+                    <span class="material-icons" style="color:#f59e0b; font-size:32px;">star</span>
+                    <div>
+                        <h3 id="settingsTrackCount">0</h3>
+                        <p>TRACKS CURATED</p>
+                    </div>
+                </div>
+
+                <!-- Account Section -->
+                <div class="settings-section">
+                    <p class="settings-section-title">ACCOUNT</p>
+                    <div class="settings-row" onclick="promptApiKey()">
+                        <span class="material-icons">key</span>
+                        <div>
+                            <h4>API Key</h4>
+                            <p>YouTube Data API v3 Key</p>
+                        </div>
+                        <span class="material-icons chevron">chevron_right</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="material-icons">person</span>
+                        <div>
+                            <h4>Profile Information</h4>
+                            <p>Username, Region</p>
+                        </div>
+                        <span class="material-icons chevron">chevron_right</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="material-icons">notifications</span>
+                        <div>
+                            <h4>Notifications</h4>
+                            <p>Push, Email, Artist alerts</p>
+                        </div>
+                        <span class="material-icons chevron">chevron_right</span>
+                    </div>
+                </div>
+
+                <!-- Playback Section -->
+                <div class="settings-section">
+                    <p class="settings-section-title">PLAYBACK</p>
+                    <div class="settings-row">
+                        <span class="material-icons">skip_next</span>
+                        <div>
+                            <h4>Gapless Playback</h4>
+                            <p>Remove silence between songs</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="gaplessToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-row">
+                        <span class="material-icons">swap_horiz</span>
+                        <div>
+                            <h4>Crossfade</h4>
+                            <p>Smoothly transition between songs</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="crossfadeToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-row">
+                        <span class="material-icons">lyrics</span>
+                        <div>
+                            <h4>Auto-Show Lyrics</h4>
+                            <p>Display lyrics when available</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="autoLyricsToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Audio Section -->
+                <div class="settings-section">
+                    <p class="settings-section-title">AUDIO QUALITY</p>
+                    <div class="settings-row">
+                        <span class="material-icons">graphic_eq</span>
+                        <div>
+                            <h4>Streaming Quality</h4>
+                            <p>Automatic (based on network)</p>
+                        </div>
+                        <span class="quality-badge">Auto</span>
+                    </div>
+                </div>
+
+                <!-- Storage Section -->
+                <div class="settings-section">
+                    <p class="settings-section-title">STORAGE</p>
+                    <div class="settings-row" onclick="clearAppCache()">
+                        <span class="material-icons">delete_sweep</span>
+                        <div>
+                            <h4>Clear Cache</h4>
+                            <p>Remove cached data</p>
+                        </div>
+                        <span class="material-icons chevron" style="color:var(--primary);">chevron_right</span>
+                    </div>
+                    <div class="settings-row" onclick="resetApp()">
+                        <span class="material-icons" style="color:#ef4444;">restart_alt</span>
+                        <div>
+                            <h4 style="color:#ef4444;">Reset App</h4>
+                            <p>Clear all data and start fresh</p>
+                        </div>
+                        <span class="material-icons chevron">chevron_right</span>
+                    </div>
+                </div>
+
+                <p class="settings-footer">The Sonic Curator v1.0.0<br>Made with ♥</p>
+
+                <div class="bottom-padding"></div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
         <!-- BOTTOM APPARATUS        -->
         <!-- ======================= -->
         <div class="bottom-apparatus">
             <!-- Mini Player -->
             <div class="mini-player" id="miniPlayer" onclick="openFullPlayer(event)">
-                <img id="miniThumbnail" src="https://picsum.photos/seed/minimusic/100/100" alt="Track">
+                <img id="miniThumbnail" src="icons/icon-192.png" alt="Track">
                 <div class="mini-info">
                     <h4 id="miniTitle">No Track Playing</h4>
                     <p id="miniArtist" style="color:var(--text-secondary);">Start a song to see details.</p>
@@ -368,6 +578,10 @@
                     <span class="nav-pill"><span class="material-icons">library_music</span></span>
                     <span class="nav-text">LIBRARY</span>
                 </a>
+                <a href="#" class="nav-item" onclick="switchView('moods')">
+                    <span class="nav-pill"><span class="material-icons">auto_awesome</span></span>
+                    <span class="nav-text">MOODS</span>
+                </a>
             </nav>
         </div>
 
@@ -382,23 +596,25 @@
                     <p>PLAYING FROM APP</p>
                     <h3 id="fullPlaylistTitle">The Sonic Curator</h3>
                 </div>
-                <button class="icon-btn-transparent"><span class="material-icons">more_vert</span></button>
+                <button class="icon-btn-transparent" onclick="toggleQueue()"><span
+                        class="material-icons">queue_music</span></button>
             </header>
 
-            <div class="art-container">
-                <img id="fullThumbnail" src="https://picsum.photos/seed/fullmusic/600/600" alt="Album Art">
-                <!-- Visualizer Overlay simulating the neon waveform -->
+            <div class="art-container" id="artContainer">
+                <img id="fullThumbnail" src="icons/icon-192.png" alt="Album Art">
                 <div class="visualizer-overlay" id="visualizer"></div>
+                <span class="active-stream-badge" id="activeStreamBadge">ACTIVE STREAM</span>
             </div>
 
             <div class="track-info-row">
                 <div class="titles">
-                    <h2 id="fullTitle"
-                        style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width: 280px;">No Title</h2>
-                    <p id="fullArtist"
-                        style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width: 280px;">Unknown</p>
+                    <h2 id="fullTitle" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width: 260px;">No Title</h2>
+                    <p id="fullArtist" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width: 260px;">Unknown</p>
                 </div>
-                <button class="icon-btn-transparent heart-btn"><span class="material-icons">favorite</span></button>
+                <div class="track-action-btns">
+                    <button class="icon-btn-transparent heart-btn" id="heartBtn" onclick="toggleLike()"><span
+                            class="material-icons">favorite_border</span></button>
+                </div>
             </div>
 
             <div class="scrub-container">
@@ -410,23 +626,77 @@
             </div>
 
             <div class="controls-row">
-                <button class="icon-btn-transparent"><span class="material-icons">shuffle</span></button>
-                <button class="icon-btn-transparent" id="prevBtn"><span
+                <button class="icon-btn-transparent" id="shuffleBtn" onclick="toggleShuffle()"><span
+                        class="material-icons">shuffle</span></button>
+                <button class="icon-btn-transparent" id="prevBtn" onclick="playPrevious()"><span
                         class="material-icons">skip_previous</span></button>
                 <button class="huge-play-btn" id="fullPlayBtn" onclick="togglePlay()"><span
                         class="material-icons">play_arrow</span></button>
-                <button class="icon-btn-transparent" id="nextBtn"><span class="material-icons">skip_next</span></button>
-                <button class="icon-btn-transparent"><span class="material-icons">repeat</span></button>
+                <button class="icon-btn-transparent" id="nextBtn" onclick="playNext()"><span
+                        class="material-icons">skip_next</span></button>
+                <button class="icon-btn-transparent" id="repeatBtn" onclick="toggleRepeat()"><span
+                        class="material-icons">repeat</span></button>
             </div>
 
             <div class="bottom-actions-row">
-                <button class="pill-btn"><span class="material-icons">lyrics</span> LYRICS</button>
-                <button class="pill-btn"><span class="material-icons">queue_music</span> QUEUE</button>
+                <button class="pill-btn" onclick="toggleLyrics()"><span class="material-icons">lyrics</span>
+                    LYRICS</button>
+                <button class="pill-btn" onclick="toggleQueue()"><span class="material-icons">queue_music</span>
+                    QUEUE</button>
             </div>
 
             <div class="device-status">
-                <button class="device-btn"><span class="material-icons" style="font-size:14px;">speaker</span> STUDIO
-                    MONITORS • ACTIVE</button>
+                <button class="device-btn"><span class="material-icons"
+                        style="font-size:14px;">phone_android</span> STREAMING ON THIS DEVICE</button>
+            </div>
+
+            <!-- LYRICS OVERLAY -->
+            <div class="lyrics-overlay" id="lyricsOverlay">
+                <div class="lyrics-header">
+                    <div class="lyrics-track-info">
+                        <img id="lyricsThumb" src="icons/icon-192.png" alt="">
+                        <div>
+                            <h4 id="lyricsTrackTitle">Track Title</h4>
+                            <p id="lyricsTrackArtist">Artist</p>
+                        </div>
+                    </div>
+                    <button class="icon-btn-transparent" onclick="toggleLyrics()"><span
+                            class="material-icons">close</span></button>
+                </div>
+                <div class="lyrics-body" id="lyricsBody">
+                    <p class="lyrics-loading">Searching for lyrics...</p>
+                </div>
+                <div class="lyrics-player-controls">
+                    <input type="range" class="slider lyrics-slider" id="lyricsProgressBar" value="0" min="0"
+                        max="100">
+                    <div class="lyrics-controls-row">
+                        <button class="icon-btn-transparent" onclick="playPrevious()"><span
+                                class="material-icons">skip_previous</span></button>
+                        <button class="huge-play-btn lyrics-play-btn" onclick="togglePlay()"><span
+                                class="material-icons" id="lyricsPlayBtn">play_arrow</span></button>
+                        <button class="icon-btn-transparent" onclick="playNext()"><span
+                                class="material-icons">skip_next</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUEUE OVERLAY -->
+            <div class="queue-overlay" id="queueOverlay">
+                <div class="queue-header">
+                    <div>
+                        <h3>Next in Queue</h3>
+                        <p id="queueInfo">0 Tracks Remaining</p>
+                    </div>
+                    <button class="queue-clear-btn" onclick="clearQueue()">CLEAR ALL</button>
+                </div>
+                <div class="queue-list" id="queueList">
+                    <p style="color:var(--text-secondary); text-align:center; padding:32px;">Queue is empty. Play a
+                        song to get started!</p>
+                </div>
+                <button class="icon-btn-transparent" onclick="toggleQueue()"
+                    style="align-self:center; margin-top:16px;">
+                    <span class="material-icons">keyboard_arrow_down</span>
+                </button>
             </div>
         </div>
 
@@ -440,6 +710,7 @@
 
     <script src="https://www.youtube.com/iframe_api"></script>
     <script src="app.js"></script>
+
 </body>
 
 </html>
